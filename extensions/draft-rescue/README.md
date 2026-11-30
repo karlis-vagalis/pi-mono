@@ -19,12 +19,6 @@ after the package's first release:
 pi install npm:@karlis-vagalis/pi-draft-rescue
 ```
 
-Remove `pi-prompt-restore` before enabling this extension:
-
-```bash
-pi remove npm:pi-prompt-restore
-```
-
 Run `/reload` after changing extensions.
 
 ## Limits
