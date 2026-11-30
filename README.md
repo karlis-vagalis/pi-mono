@@ -10,6 +10,7 @@ from GitHub, or choose individual packages from npm.
 | Extension                                                   | What it adds                                                    | npm package                            |
 | ----------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------- |
 | [Flare](extensions/flare/README.md)                         | Build small apps or share HTML pages and reports in the browser | `@karlis-vagalis/pi-flare`             |
+| [Draft Rescue](extensions/draft-rescue/README.md)           | Recover Ctrl+C-cleared drafts with ↑                            | `@karlis-vagalis/pi-draft-rescue`      |
 | [Undo](extensions/undo/README.md)                           | Restore the last user message to the editor with `/undo`        | `@karlis-vagalis/pi-undo`              |
 | [Exit Session](extensions/exit-session/README.md)           | Exit Pi with `/exit` or plain `exit`                            | `@karlis-vagalis/pi-exit-session`      |
 | [Delete Session](extensions/delete-session/README.md)       | Delete the current session and start a fresh one with `/delete` | `@karlis-vagalis/pi-delete-session`    |

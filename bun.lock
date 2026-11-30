@@ -37,6 +37,13 @@
         "@earendil-works/pi-coding-agent": "*",
       },
     },
+    "extensions/draft-rescue": {
+      "name": "@karlis-vagalis/pi-draft-rescue",
+      "version": "0.0.0",
+      "peerDependencies": {
+        "@earendil-works/pi-coding-agent": "*",
+      },
+    },
     "extensions/exit-session": {
       "name": "@karlis-vagalis/pi-exit-session",
       "version": "0.0.0",
@@ -202,6 +209,8 @@
     "@karlis-vagalis/pi-block-root-find": ["@karlis-vagalis/pi-block-root-find@workspace:extensions/block-root-find"],
 
     "@karlis-vagalis/pi-delete-session": ["@karlis-vagalis/pi-delete-session@workspace:extensions/delete-session"],
+
+    "@karlis-vagalis/pi-draft-rescue": ["@karlis-vagalis/pi-draft-rescue@workspace:extensions/draft-rescue"],
 
     "@karlis-vagalis/pi-exit-session": ["@karlis-vagalis/pi-exit-session@workspace:extensions/exit-session"],
 
