@@ -78,7 +78,19 @@ with the extension and shared development tools at the root.
 
 All extension packages are versioned together. Pushing a tag such as `v1.2.3`
 makes GitHub Actions set every package to `1.2.3`, run checks, build, and publish
-each package to npm. Ordinary commits and pull requests do not publish anything.
+each package to npm. After publishing, git-cliff generates the GitHub release
+notes from conventional commits since the previous release tag. It uses the
+default templates and commit groups; `cliff.toml` only filters release tags.
+The notes are generated in the runner's temporary directory, not committed to
+the repository. Rerunning the workflow updates an existing release's notes.
+Ordinary commits and pull requests do not publish anything.
+
+To preview notes locally with [git-cliff](https://git-cliff.org/) installed:
+
+```bash
+git-cliff --unreleased --strip all  # upcoming release
+git-cliff --current --strip all     # release at the checked-out tag
+```
 
 Package versions stay at `0.0.0` in the source tree. To publish locally with npm:
 

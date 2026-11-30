@@ -109,3 +109,39 @@ jobs:
             esac
             npm publish "./$tarball" --access public --provenance --ignore-scripts --tag "$dist_tag"
           done
+
+  release:
+    needs: publish
+    if: github.repository == 'karlis-vagalis/pi-mono'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Generate release notes
+        uses: orhun/git-cliff-action@v4
+        with:
+          version: v2.14.2
+          args: --current --strip all
+        env:
+          OUTPUT: ${{ runner.temp }}/release-notes.md
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_NOTES: ${{ runner.temp }}/release-notes.md
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" --notes-file "$RELEASE_NOTES"
+          else
+            prerelease=()
+            if [[ "$RELEASE_TAG" == *-* ]]; then
+              prerelease+=(--prerelease)
+            fi
+            gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" \
+              --notes-file "$RELEASE_NOTES" "${prerelease[@]}"
+          fi
